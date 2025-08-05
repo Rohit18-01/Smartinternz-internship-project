@@ -1,0 +1,30 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import plotly.express as px
+df=pd.read_csv('index_of_economic_freedom.csv')
+df.head()
+df.dropna(inplace=True)
+df.columns = df.columns.str.strip()  # remove extra spaces
+print(df.describe())
+print(df.info())
+plt.figure(figsize=(12, 8))
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap='coolwarm')
+plt.title('Correlation Matrix')
+plt.tight_layout()
+plt.savefig('output/graphs/correlation_matrix.png')
+plt.show()
+top10 = df.sort_values(by='Overall Score', ascending=False).head(10)
+plt.figure(figsize=(10,6))
+sns.barplot(x='Overall Score', y='Country', data=top10, palette='viridis')
+plt.title('Top 10 Countries by Economic Freedom Score')
+plt.tight_layout()
+plt.savefig('output/graphs/top10_countries.png')
+plt.show()
+fig = px.box(df, x='Region', y='Overall Score', color='Region', title='Regional Comparison of Economic Freedom')
+fig.show()
+plt.figure(figsize=(8,5))
+sns.scatterplot(x='Property Rights', y='Overall Score', hue='Region', data=df)
+plt.title('Property Rights vs Overall Score')
+plt.tight_layout()
+plt.show()
